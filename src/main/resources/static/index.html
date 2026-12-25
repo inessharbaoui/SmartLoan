@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartLoan</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#A9B7B5;--ivory:#F7F5F0;--pink:#E9C4DC;--teal:#124F59;--lav:#DCCFE9;--mint:#D3E8DC;--ink:#303A3A;--grey:#8B9693;--line:#8b969333}
+*{box-sizing:border-box}body{margin:0;background:var(--sage);color:var(--ink);font:14px/1.6 Manrope,"Segoe UI",sans-serif}
+.shell{display:grid;grid-template-columns:216px 1fr;gap:20px;max-width:1240px;margin:auto;padding:20px;min-height:100vh}
+aside{background:var(--ivory);border-radius:24px;padding:26px 14px;position:sticky;top:20px;height:calc(100vh - 40px)}
+.brand{font:500 22px "Playfair Display",Georgia,serif;margin:0 10px 28px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;background:none;color:#596462;text-align:left;margin-bottom:4px}
+nav button.on{background:var(--mint);color:var(--teal);font-weight:700}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{background:#f7f5f0b8;border-radius:28px;padding:30px;min-width:0}
+h1{font:500 30px/1.25 "Playfair Display",Georgia,serif;margin:0 0 4px}h2{font-size:15px;margin:0 0 16px}
+.sub,small{color:#667270}.sub{margin:0 0 24px}
+section{display:none}section.on{display:block;animation:in .25s}@keyframes in{from{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-bottom:16px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--ivory);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 4px 18px #303a3a0d}
+.num{font-size:26px;font-weight:500;line-height:1.3}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}
+.tile{border:0;text-align:left;border-radius:22px;padding:24px;min-height:132px;color:var(--ink);background:var(--pink);font-size:18px}
+.tile small{display:block;font-size:13px;color:inherit}.tile.dark{background:var(--teal);color:#fff}
+button{font:inherit;border:0;border-radius:12px;padding:10px 18px;background:var(--teal);color:#fff;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.6}
+.soft{background:var(--lav);color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 10px;padding:14px 0 0}legend{font-weight:700;padding-right:10px}
+label{display:block;margin-bottom:8px}input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=range]{padding:0;background:none;border:0;accent-color:var(--teal)}
+.err{color:#8c3560;font-size:12px;display:block;min-height:19px}
+.chip{border-radius:8px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.mint{background:var(--mint)}.pink{background:var(--pink)}.lav{background:var(--lav)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars i{flex:1;max-width:22px;border-radius:6px;background:var(--lav)}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}.meter i{display:block;height:100%;background:var(--teal);border-radius:8px}
+.donut{width:140px;height:140px;border-radius:50%;margin:0 auto 14px;mask:radial-gradient(transparent 52%,#000 53%)}
+.gauge{display:block;width:200px;height:auto;margin:auto;stroke-width:12}.gauge text{fill:var(--ink);stroke:none;font-size:26px;text-anchor:middle}
+.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:#667270;font-weight:500}
+.empty{text-align:center;color:#667270;padding:26px}
+.load{height:14px;border-radius:8px;background:var(--lav);margin:14px 0;animation:p 1s infinite alternate}@keyframes p{to{opacity:.35}}
+@media(max-width:760px){.shell{grid-template-columns:1fr;padding:10px}aside{position:static;height:auto}nav{display:flex;overflow:auto}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{aside,button,input{display:none!important}.shell{display:block}body,main{background:#fff}}
+</style></head><body><div class="shell">
+<aside><div class="brand">SmartLoan</div><nav></nav></aside><main>
+<section id="Dashboard"><h1 id="hello"></h1><p class="sub">Here is your loan application overview.</p>
+<div class="grid"><button class="tile" data-go="Apply">New application<small>Check a client's eligibility</small></button><button class="tile dark" data-go="Simulator">Simulate a loan<small>Compare monthly repayments</small></button></div>
+<div class="grid stats" id="stats"></div>
+<div class="grid"><div class="card"><h2>Risk distribution</h2><div id="risks"></div></div><div class="card"><h2>Recent CIBIL scores</h2><div class="bars" id="spark"></div></div></div>
+<div class="card"><h2>Recent activity</h2><div class="scroll" id="recent"></div></div></section>
+<section id="Apply"><h1>Loan application</h1><p class="sub">The decision comes from the SOAP eligibility service.</p><div class="grid">
+<form class="card" id="form" novalidate>
+<fieldset><legend>Applicant</legend><label>Full name<input name="customerName"><span class="err"></span></label><label>Age<input name="age" type="number" min="18" max="100"><span class="err"></span></label></fieldset>
+<fieldset><legend>Finances</legend><label>Yearly income<input name="yearlyIncome" type="number" min="0"><span class="err"></span></label><label>CIBIL score (300 to 900)<input name="cibilScore" type="number" min="300" max="900"><span class="err"></span></label><label>Employment<select name="employmentMode"><option value="GOV">Government</option><option value="PRIVATE">Private sector</option><option value="SELF_EMPLOYED">Self-employed</option></select><span class="err"></span></label></fieldset>
+<button id="send">Check eligibility</button></form>
+<div class="card" id="result" aria-live="polite"><div class="empty">Your decision will appear here once you submit the application.</div></div></div></section>
+<section id="Simulator"><h1>Loan simulator</h1><p class="sub">Adjust the terms, then keep a scenario to compare.</p><div class="grid"><div class="card">
+<label>Amount <b id="vP"></b><input id="P" type="range" min="10000" max="500000" step="5000" value="200000"></label>
+<label>Yearly interest <b id="vr"></b>%<input id="r" type="range" min="0" max="20" step="0.25" value="9"></label>
+<label>Duration <b id="vn"></b> months<input id="n" type="range" min="6" max="360" step="6" value="60"></label><button class="soft" id="keep">Keep for comparison</button></div>
+<div><div class="card" id="now"></div><br><div class="card lav" id="before">Keep a scenario to see before and after.</div></div></div></section>
+<section id="Repayment"><h1>Repayment calculator</h1><p class="sub">Based on the terms set in the simulator.</p><div class="grid"><div class="card" id="month"></div><div class="card"><h2>Principal and interest</h2><div class="donut" id="split"></div><div id="key"></div></div></div>
+<div class="card"><h2>Monthly schedule</h2><div class="scroll" id="plan"></div></div></section>
+<section id="History"><h1>History and reports</h1><p class="sub">Saved in this browser.</p><div class="card">
+<div class="grid"><input id="q" placeholder="Search by name" aria-label="Search by name"><select id="status" aria-label="Filter by status"><option value="">All decisions</option><option>Approved</option><option>Rejected</option></select></div>
+<div class="scroll" id="list"></div><p><button id="print">Print report</button> <button class="soft" id="clear">Clear history</button></p></div></section>
+</main></div><script>
+const $=id=>document.getElementById(id),NS='http://www.example.com/soap/ws/loanEligibility';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>Math.round(n).toLocaleString('en');
+let data=[];try{data=JSON.parse(localStorage.getItem('smartloan'))||[]}catch(e){}
+const save=()=>{localStorage.setItem('smartloan',JSON.stringify(data));render()};
+// Display only: never changes the SOAP decision
+const risk=s=>s>=750?['Low','mint']:s>600?['Medium','lav']:['High','pink'];
+const chip=(t,c)=>`<span class="chip ${c}">${t}</span>`;
+const table=(h,rows,none)=>rows.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table>`:`<div class="empty">${none}</div>`;
+const icons={Dashboard:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',Apply:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',Simulator:'M4 7h16M4 17h16M9 4v6M15 14v6',Repayment:'M3 6h18v13H3zM3 10h18',History:'M12 7v5l3 2M4 12a8 8 0 1 0 3-6L4 8M4 4v4h4'};
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id))};
+document.querySelector('nav').innerHTML=Object.entries(icons).map(([k,d])=>`<button data-go="${k}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${k}</button>`).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function render(){
+ const t=data.length,ok=data.filter(d=>d.ok);
+ $('stats').innerHTML=[['Applications',t,'var(--teal)'],['Approved',ok.length,'#9fc9b2'],['Rejected',t-ok.length,'#d99ac3'],['Approved amount',fmt(ok.reduce((a,d)=>a+d.amount,0)),'#b7a2d0']].map(([l,v,c])=>`<div class="card"><small><span class="dot" style="background:${c}"></span>${l}</small><div class="num">${v}</div></div>`).join('');
+ $('risks').innerHTML=['Low','Medium','High'].map(l=>{const c=data.filter(d=>risk(d.score)[0]==l).length;return `${l} risk: ${c}<div class="meter"><i style="width:${t?c/t*100:0}%"></i></div>`}).join('');
+ $('spark').innerHTML=data.slice(0,12).reverse().map(d=>`<i title="${d.score}" style="height:${d.score/9}%"></i>`).join('')||'<div class="empty">No scores yet.</div>';
+ const row=(d,del)=>`<tr><td>${esc(d.name)}</td><td>${d.date}</td><td>${d.score}</td><td>${chip(risk(d.score)[0],risk(d.score)[1])}</td><td>${fmt(d.amount)}</td><td>${chip(d.ok?'Approved':'Rejected',d.ok?'mint':'pink')}</td>${del!=null?`<td><button class="soft" data-i="${del}">Delete</button></td>`:''}</tr>`;
+ const head=['Client','Date','Score','Risk','Amount','Decision'];
+ $('recent').innerHTML=table(head,data.slice(0,4).map(d=>row(d)),'No applications yet. Start with a new application.');
+ const q=$('q').value.toLowerCase(),s=$('status').value;
+ $('list').innerHTML=table([...head,''],data.map((d,i)=>[d,i]).filter(([d])=>d.name.toLowerCase().includes(q)&&(!s||d.ok==(s=='Approved'))).map(([d,i])=>row(d,i)),'No matching applications.');
+}
+$('form').onsubmit=async e=>{e.preventDefault();
+ let valid=true;
+ for(const el of e.target.querySelectorAll('input,select')){
+  const bad=!el.value.trim()?'This field is required.':el.type=='number'&&(!Number.isInteger(+el.value)||+el.value<+el.min||(el.max&&+el.value>+el.max))?`Enter a whole number${el.max?` from ${el.min} to ${el.max}`:' of 0 or more'}.`:'';
+  el.nextElementSibling.textContent=bad;if(bad)valid=false;
+ }
+ if(!valid)return;
+ const f=Object.fromEntries(new FormData(e.target)),box=$('result');
+ const xml=`<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:l="${NS}"><s:Body><l:CustomerRequest>${['customerName','age','yearlyIncome','cibilScore','employmentMode'].map(k=>`<l:${k}>${esc(f[k])}</l:${k}>`).join('')}</l:CustomerRequest></s:Body></s:Envelope>`;
+ $('send').disabled=true;box.className='card';box.innerHTML='<h2>Assessing application</h2><div class="load"></div><div class="load"></div>';
+ try{
+  const res=await fetch('/ws',{method:'POST',headers:{'Content-Type':'text/xml;charset=UTF-8'},body:xml});
+  const doc=new DOMParser().parseFromString(await res.text(),'text/xml'),all=k=>[...doc.getElementsByTagNameNS(NS,k)].map(n=>n.textContent);
+  if(!res.ok||!all('isEligible').length)throw Error('SOAP request failed (HTTP '+res.status+')');
+  const ok=all('isEligible')[0]=='true',amount=+all('approvedAmount')[0],score=+f.cibilScore,[lvl,c]=risk(score);
+  box.innerHTML=`${chip(ok?'Approved':'Rejected',ok?'mint':'pink')}<h1>${ok?'Eligible for the loan':'Not eligible yet'}</h1><svg class="gauge" viewBox="0 0 200 115"><path d="M15 100a85 85 0 0 1 170 0" stroke="#8b969333"/><path d="M15 100a85 85 0 0 1 170 0" stroke="#124F59" pathLength="600" stroke-dasharray="${score-300} 600"/><text x="100" y="95">${score}</text></svg><p style="text-align:center">CIBIL score ${chip(lvl+' risk',c)}</p><small>Approved amount</small><div class="num">${fmt(amount)}</div><small>Yearly income</small><div class="num">${fmt(f.yearlyIncome)}</div><h2>Decision details</h2>${all('CriteriaMismatch').map(m=>`<p class="card pink">${esc(m)}</p>`).join('')||'<p class="card mint">All eligibility criteria are met.</p>'}`;
+  data.unshift({name:f.customerName,score,ok,amount,date:new Date().toLocaleDateString('en-GB')});save();
+ }catch(err){box.className='card pink';box.textContent=err.message+'. Check that the server is running.'}
+ $('send').disabled=false;
+};
+let cur;
+function calc(){
+ const P=+$('P').value,a=+$('r').value,r=a/1200,n=+$('n').value,m=r?P*r/(1-Math.pow(1+r,-n)):P/n;cur={P,a,n,m,total:m*n};
+ $('vP').textContent=fmt(P);$('vr').textContent=a;$('vn').textContent=n;
+ $('now').innerHTML=$('month').innerHTML=`<small>Monthly installment</small><div class="num">${m.toFixed(2)}</div><small>Total repaid ${fmt(m*n)} over ${n} months</small>`;
+ const p=P/cur.total*100;$('split').style.background=`conic-gradient(var(--teal) ${p}%,#d99ac3 0)`;
+ $('key').innerHTML=`<span class="dot" style="background:var(--teal)"></span>Principal ${fmt(P)}<br><span class="dot" style="background:#d99ac3"></span>Interest ${fmt(cur.total-P)}`;
+ let bal=P;const rows=[];for(let i=1;i<=n;i++){const it=bal*r,pr=m-it;bal=Math.max(0,bal-pr);rows.push(`<tr><td>${i}</td><td>${pr.toFixed(2)}</td><td>${it.toFixed(2)}</td><td>${bal.toFixed(2)}</td></tr>`)}
+ $('plan').innerHTML=table(['Month','Principal','Interest','Balance'],rows);
+}
+$('keep').onclick=()=>{const k=cur;$('before').innerHTML=`<h2>Kept scenario</h2>${fmt(k.P)} at ${k.a}% for ${k.n} months<div class="num">${k.m.toFixed(2)}</div><small id="diff"></small>`;compare=()=>$('diff').textContent=`Now: ${cur.m-k.m>=0?'+':''}${(cur.m-k.m).toFixed(2)} per month, ${cur.total-k.total>=0?'+':''}${fmt(cur.total-k.total)} in total`;compare()};
+let compare=()=>{};
+['P','r','n'].forEach(i=>$(i).oninput=()=>{calc();compare()});$('q').oninput=$('status').onchange=render;
+$('list').onclick=e=>{if(e.target.dataset.i){data.splice(e.target.dataset.i,1);save()}};
+let armed=false;$('clear').onclick=e=>{if(armed){data=[];save()}armed=!armed;e.target.textContent=armed?'Click again to confirm':'Clear history'};
+$('print').onclick=()=>print();
+const h=new Date().getHours();$('hello').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+calc();render();show('Dashboard');
+</script></body></html>
